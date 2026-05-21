@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Tab Grouper - Privacy Policy</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.8;
+      color: #333;
+      background: #f9fafb;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      padding: 48px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #111;
+    }
+    .subtitle {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #eee;
+    }
+    h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 12px;
+      color: #222;
+    }
+    p, li {
+      font-size: 15px;
+      color: #444;
+      margin-bottom: 12px;
+    }
+    ul {
+      padding-left: 24px;
+      margin-bottom: 16px;
+    }
+    li { margin-bottom: 8px; }
+    strong { color: #222; }
+    .highlight {
+      background: #f0f7ff;
+      border-left: 3px solid #667eea;
+      padding: 12px 16px;
+      border-radius: 4px;
+      margin: 16px 0;
+    }
+    .highlight p { margin-bottom: 0; color: #333; }
+    .footer {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid #eee;
+      font-size: 13px;
+      color: #999;
+    }
+    a { color: #667eea; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Privacy Policy</h1>
+    <p class="subtitle">AI Tab Grouper · Last updated: May 21, 2026</p>
+
+    <h2>Overview</h2>
+    <p>AI Tab Grouper is a Chrome extension that uses AI to intelligently group your browser tabs. We are committed to protecting your privacy. This policy explains what data the extension accesses, how it is used, and how it is stored.</p>
+
+    <div class="highlight">
+      <p><strong>Key Point:</strong> AI Tab Grouper does NOT collect, store, or transmit any user data to the developer or any third-party analytics service. All data processing happens locally in your browser or is sent directly to the AI API endpoint that you configure yourself.</p>
+    </div>
+
+    <h2>Data the Extension Accesses</h2>
+    <p>To function, the extension accesses the following browser data:</p>
+    <ul>
+      <li><strong>Tab URLs and titles</strong> — Read from your currently open tabs in order to analyze and group them by topic.</li>
+      <li><strong>Tab group information</strong> — Used to manage existing tab groups (create, update, or remove groups).</li>
+    </ul>
+
+    <h2>How Your Data Is Used</h2>
+    <ul>
+      <li><strong>Tab classification:</strong> Tab URLs and titles are sent to the AI API endpoint (e.g., OpenAI-compatible API) that <em>you</em> configure in the extension settings. This data is used solely to generate grouping suggestions.</li>
+      <li><strong>Local storage:</strong> Your configuration (API base URL, model name, and API key) is stored in Chrome's built-in <code>chrome.storage.sync</code>, which syncs across your Chrome profile. This data never leaves your browser except through Chrome's own sync mechanism.</li>
+    </ul>
+
+    <h2>Data We Do NOT Collect</h2>
+    <ul>
+      <li>We do NOT collect browsing history or personal information.</li>
+      <li>We do NOT use analytics, tracking pixels, or telemetry of any kind.</li>
+      <li>We do NOT have our own servers that receive any of your data.</li>
+      <li>We do NOT sell, share, or transfer any user data to third parties.</li>
+      <li>We do NOT store your tab data — it is used transiently for classification and then discarded.</li>
+    </ul>
+
+    <h2>Third-Party Services</h2>
+    <p>The extension communicates with an AI API endpoint (such as OpenAI API or compatible services) that you choose and configure. The handling of data sent to that endpoint is governed by the respective service's own privacy policy. We encourage you to review the privacy policy of your chosen AI provider.</p>
+    <p>The developer of AI Tab Grouper has no access to, and does not control, the data sent to your configured API endpoint.</p>
+
+    <h2>Permissions Used</h2>
+    <ul>
+      <li><strong>tabs</strong> — To read tab URLs and titles for grouping.</li>
+      <li><strong>tabGroups</strong> — To create and manage tab groups.</li>
+      <li><strong>storage</strong> — To save your extension configuration (API settings).</li>
+    </ul>
+
+    <h2>Data Security</h2>
+    <p>Your API key is stored using Chrome's built-in storage API, which provides encryption at rest when synced to your Google account. The extension does not log, cache, or persist your tab data beyond the immediate classification request.</p>
+
+    <h2>Children's Privacy</h2>
+    <p>This extension is not directed at children under the age of 13. We do not knowingly collect any information from children.</p>
+
+    <h2>Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. Any changes will be reflected on this page with an updated "Last updated" date. Continued use of the extension after changes constitutes acceptance of the revised policy.</p>
+
+    <h2>Contact</h2>
+    <p>If you have any questions or concerns about this Privacy Policy, please open an issue on our <a href="https://github.com/limboys/chrome-tab-grouper" id="repo-link">GitHub repository</a> or contact us at the email provided on the Chrome Web Store listing.</p>
+
+    <div class="footer">
+      <p>© 2026 AI Tab Grouper. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+</html>
