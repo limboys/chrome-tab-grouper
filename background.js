@@ -1,9 +1,70 @@
 const DEFAULT_CONFIG = {
+  provider: "openai",
   baseUrl: "https://api.openai.com/v1",
   model: "gpt-4o-mini",
   apiKey: "",
   language: "zh",
 };
+
+async function callOpenAI(prompt, config) {
+  const baseUrl = config.baseUrl.replace(/\/$/, "");
+  const response = await fetch(`${baseUrl}/chat/completions`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${config.apiKey}`,
+    },
+    body: JSON.stringify({
+      model: config.model,
+      messages: [{ role: "user", content: prompt }],
+      temperature: 0.3,
+      response_format: { type: "json_object" },
+    }),
+  });
+
+  if (!response.ok) {
+    const error = await response.text();
+    throw new Error(`API error (${response.status}): ${error}`);
+  }
+
+  const data = await response.json();
+  const raw = data.choices[0].message.content;
+  return raw.replace(/```(?:json)?\s*/g, "").replace(/```/g, "").trim();
+}
+
+async function callAnthropic(prompt, config) {
+  const baseUrl = config.baseUrl.replace(/\/$/, "");
+  const response = await fetch(`${baseUrl}/v1/messages`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-api-key": config.apiKey,
+      "anthropic-version": "2023-06-01",
+    },
+    body: JSON.stringify({
+      model: config.model,
+      max_tokens: 1024,
+      system: "You must respond with valid JSON only. No explanation, no markdown fences.",
+      messages: [{ role: "user", content: prompt }],
+    }),
+  });
+
+  if (!response.ok) {
+    const error = await response.text();
+    throw new Error(`API error (${response.status}): ${error}`);
+  }
+
+  const data = await response.json();
+  const raw = data.content[0].text;
+  return raw.replace(/```(?:json)?\s*/g, "").replace(/```/g, "").trim();
+}
+
+async function callLLM(prompt, config) {
+  if (config.provider === "anthropic") {
+    return callAnthropic(prompt, config);
+  }
+  return callOpenAI(prompt, config);
+}
 
 const GROUP_COLORS = [
   "blue",
@@ -49,29 +110,7 @@ The tab numbers correspond to the list above (1-indexed).`;
 async function classifyTabs(tabs, config) {
   const prompt = buildPrompt(tabs);
 
-  const baseUrl = config.baseUrl.replace(/\/$/, "");
-  const response = await fetch(`${baseUrl}/chat/completions`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${config.apiKey}`,
-    },
-    body: JSON.stringify({
-      model: config.model,
-      messages: [{ role: "user", content: prompt }],
-      temperature: 0.3,
-      response_format: { type: "json_object" },
-    }),
-  });
-
-  if (!response.ok) {
-    const error = await response.text();
-    throw new Error(`API error (${response.status}): ${error}`);
-  }
-
-  const data = await response.json();
-  const raw = data.choices[0].message.content;
-  const content = raw.replace(/```(?:json)?\s*/g, "").replace(/```/g, "").trim();
+  const content = await callLLM(prompt, config);
   return JSON.parse(content);
 }
 
@@ -217,26 +256,12 @@ Return JSON format:
 Use "assignments" for existing groups, "newGroups" for new groups. Tab numbers are 1-indexed from the list above.`;
 
   try {
-    const baseUrl = config.baseUrl.replace(/\/$/, "");
-    const response = await fetch(`${baseUrl}/chat/completions`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${config.apiKey}`,
-      },
-      body: JSON.stringify({
-        model: config.model,
-        messages: [{ role: "user", content: prompt }],
-        temperature: 0.3,
-        response_format: { type: "json_object" },
-      }),
-    });
-
-    if (!response.ok) return;
-
-    const data = await response.json();
-    const raw = data.choices[0].message.content;
-    const content = raw.replace(/```(?:json)?\s*/g, "").replace(/```/g, "").trim();
+    let content;
+    try {
+      content = await callLLM(prompt, config);
+    } catch {
+      return;
+    }
     const result = JSON.parse(content);
 
     if (result.assignments) {
