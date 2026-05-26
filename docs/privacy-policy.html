@@ -74,50 +74,58 @@
 <body>
   <div class="container">
     <h1>Privacy Policy</h1>
-    <p class="subtitle">AI Tab Grouper · Last updated: May 21, 2026</p>
+    <p class="subtitle">AI Tab Grouper · Last updated: May 26, 2026</p>
 
     <h2>Overview</h2>
-    <p>AI Tab Grouper is a Chrome extension that uses AI to intelligently group your browser tabs. We are committed to protecting your privacy. This policy explains what data the extension accesses, how it is used, and how it is stored.</p>
+    <p>AI Tab Grouper is a Chrome extension that uses AI to intelligently group your browser tabs. This Privacy Policy explains what data the extension collects, how it is used, processed, stored, and shared. By using the extension, you agree to the practices described in this policy.</p>
 
-    <div class="highlight">
-      <p><strong>Key Point:</strong> AI Tab Grouper does NOT collect, store, or transmit any user data to the developer or any third-party analytics service. All data processing happens locally in your browser or is sent directly to the AI API endpoint that you configure yourself.</p>
-    </div>
-
-    <h2>Data the Extension Accesses</h2>
-    <p>To function, the extension accesses the following browser data:</p>
+    <h2>Data the Extension Collects</h2>
+    <p>To provide tab grouping functionality, the extension collects the following data from your browser:</p>
     <ul>
-      <li><strong>Tab URLs and titles</strong> — Read from your currently open tabs in order to analyze and group them by topic.</li>
-      <li><strong>Tab group information</strong> — Used to manage existing tab groups (create, update, or remove groups).</li>
+      <li><strong>Tab URLs and page titles</strong> — The full URL and title of every open tab in your current browser window are read. This includes the URLs and titles of all pages you have open at the time of grouping.</li>
+      <li><strong>Existing tab group names</strong> — When auto-grouping is active, the names of your existing tab groups are read to determine how to place new tabs.</li>
+      <li><strong>Tab navigation events</strong> — When auto-grouping is enabled, the extension monitors tab creation, URL changes (navigation), and tabs being moved between windows in order to automatically assign them to appropriate groups.</li>
+      <li><strong>Configuration data</strong> — Your API provider choice, base URL, model name, and API key, as entered in the extension settings.</li>
     </ul>
 
     <h2>How Your Data Is Used</h2>
     <ul>
-      <li><strong>Tab classification:</strong> Tab URLs and titles are sent to the AI API endpoint (e.g., OpenAI-compatible API) that <em>you</em> configure in the extension settings. This data is used solely to generate grouping suggestions.</li>
-      <li><strong>Local storage:</strong> Your configuration (API base URL, model name, and API key) is stored in Chrome's built-in <code>chrome.storage.sync</code>, which syncs across your Chrome profile. This data never leaves your browser except through Chrome's own sync mechanism.</li>
+      <li><strong>Manual grouping:</strong> When you click "智能分组标签页", the URLs and titles of all tabs in your current window are collected and sent to the AI API provider you configured. The AI returns grouping suggestions, which the extension uses to create and organize your tab groups.</li>
+      <li><strong>Auto-grouping:</strong> When enabled, the extension continuously monitors new tabs, tab navigation, and tabs moved between windows. Tab URLs and titles are automatically sent to your configured AI API provider to classify and assign them to existing or new groups without requiring manual action each time.</li>
+      <li><strong>Local storage:</strong> Your configuration (API provider, base URL, model, and API key) is stored using Chrome's <code>chrome.storage.sync</code> API. This may sync across devices signed into the same Chrome profile via Google's sync infrastructure.</li>
+      <li><strong>No other use:</strong> Tab data is used solely for classification and is not stored, logged, or cached by the extension after the API response is received.</li>
     </ul>
 
-    <h2>Data We Do NOT Collect</h2>
+    <h2>Data Sharing and Third Parties</h2>
+    <p><strong>Your tab data (URLs and titles) is transmitted over the internet to third-party AI API providers.</strong> The specific recipient depends on which provider you configure in the extension settings:</p>
     <ul>
-      <li>We do NOT collect browsing history or personal information.</li>
-      <li>We do NOT use analytics, tracking pixels, or telemetry of any kind.</li>
-      <li>We do NOT have our own servers that receive any of your data.</li>
-      <li>We do NOT sell, share, or transfer any user data to third parties.</li>
-      <li>We do NOT store your tab data — it is used transiently for classification and then discarded.</li>
+      <li><strong>OpenAI (api.openai.com)</strong> — If you select the OpenAI provider, your tab URLs and titles are sent to OpenAI's servers. Their privacy policy is at <a href="https://openai.com/policies/privacy-policy">openai.com/policies/privacy-policy</a>.</li>
+      <li><strong>Anthropic (api.anthropic.com)</strong> — If you select the Anthropic provider, your tab URLs and titles are sent to Anthropic's servers. Their privacy policy is at <a href="https://www.anthropic.com/privacy">anthropic.com/privacy</a>.</li>
+      <li><strong>Custom API endpoints</strong> — If you configure a custom Base URL pointing to a third-party API compatible with the OpenAI or Anthropic protocol, your tab data will be sent to that third-party server. The handling of your data by that service is governed by that service's own privacy policy.</li>
     </ul>
+    <p>Data is transmitted using HTTPS encryption. The extension developer does not operate any servers that receive, store, or relay your tab data — the data goes directly from your browser to the API endpoint you configure.</p>
 
-    <h2>Third-Party Services</h2>
-    <p>The extension communicates with an AI API endpoint (such as OpenAI API or compatible services) that you choose and configure. The handling of data sent to that endpoint is governed by the respective service's own privacy policy. We encourage you to review the privacy policy of your chosen AI provider.</p>
-    <p>The developer of AI Tab Grouper has no access to, and does not control, the data sent to your configured API endpoint.</p>
+    <h2>Data NOT Collected or Shared</h2>
+    <ul>
+      <li>We do NOT use analytics, tracking pixels, or telemetry of any kind.</li>
+      <li>We do NOT collect or access your browsing history (historical records of visited pages) beyond the currently open tabs needed for grouping.</li>
+      <li>We do NOT collect personal information such as your name, email address, or location.</li>
+      <li>We do NOT sell, rent, or trade any user data.</li>
+      <li>The developer does NOT have access to your tab data or API key.</li>
+      <li>Tab data is NOT persisted — it exists only in memory during the classification request and is discarded immediately after.</li>
+    </ul>
 
     <h2>Permissions Used</h2>
     <ul>
-      <li><strong>tabs</strong> — To read tab URLs and titles for grouping.</li>
-      <li><strong>tabGroups</strong> — To create and manage tab groups.</li>
-      <li><strong>storage</strong> — To save your extension configuration (API settings).</li>
+      <li><strong>tabs</strong> — Required to read the URLs and titles of open tabs for classification, to monitor new tab creation and navigation for auto-grouping, and to move tabs into groups.</li>
+      <li><strong>tabGroups</strong> — Required to create new tab groups, update group titles and colors, and manage existing groups.</li>
+      <li><strong>storage</strong> — Required to save your API configuration (provider, base URL, model, API key) so that settings persist across browser restarts.</li>
     </ul>
 
-    <h2>Data Security</h2>
-    <p>Your API key is stored using Chrome's built-in storage API, which provides encryption at rest when synced to your Google account. The extension does not log, cache, or persist your tab data beyond the immediate classification request.</p>
+    <h2>Data Retention and Security</h2>
+    <p><strong>Tab data:</strong> Tab URLs and titles are held only in browser memory for the duration of the API request. They are never written to disk, logged, or cached by the extension.</p>
+    <p><strong>API key:</strong> Your API key is stored using Chrome's <code>chrome.storage.sync</code> API. When synced to your Google account, it is encrypted at rest by Google's infrastructure. If you do not use Chrome sync, the key remains stored locally on your device.</p>
+    <p><strong>Network transmission:</strong> All communication with AI API providers uses HTTPS/TLS encryption.</p>
 
     <h2>Children's Privacy</h2>
     <p>This extension is not directed at children under the age of 13. We do not knowingly collect any information from children.</p>

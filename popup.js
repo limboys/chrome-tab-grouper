@@ -35,7 +35,14 @@ const ANTHROPIC_MODELS = [
   "claude-sonnet-4-5",
 ];
 
-const OPENAI_FALLBACK_MODELS = ["gpt-4o", "gpt-4o-mini", "gpt-4-turbo"];
+const OPENAI_FALLBACK_MODELS = [
+  "gpt-5.5",
+  "gpt-5.4",
+  "gpt-5.4-mini",
+  "gpt-5.4-nano",
+  "gpt-4o",
+  "gpt-4o-mini",
+];
 
 let activeProvider = "openai";
 let isCustomMode = false;
@@ -116,7 +123,7 @@ async function loadModels(provider, selectedModel) {
     const data = await response.json();
     const models = data.data
       .map((m) => m.id)
-      .filter((id) => id.includes("gpt"))
+      .filter((id) => /^gpt/.test(id))
       .sort();
 
     populateSelect(models.length > 0 ? models : OPENAI_FALLBACK_MODELS, selectedModel);

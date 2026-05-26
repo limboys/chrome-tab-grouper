@@ -17,7 +17,7 @@ async function callOpenAI(prompt, config) {
     body: JSON.stringify({
       model: config.model,
       messages: [{ role: "user", content: prompt }],
-      temperature: 0.3,
+      ...(/^gpt-5/.test(config.model) ? {} : { temperature: 0.3 }),
       response_format: { type: "json_object" },
     }),
   });
@@ -87,24 +87,20 @@ function buildPrompt(tabs) {
     .map((t, i) => `${i + 1}. title: "${t.title}" | url: ${t.url}`)
     .join("\n");
 
-  return `You are a browser tab organizer. Group the following tabs with FINE granularity.
+  return `You are a browser tab organizer. Classify the tabs below into fine-grained groups.
 
-Core rules:
-1. SAME DOMAIN = SAME GROUP: Tabs from the same website (e.g. github.com, youtube.com) MUST be in the same group.
-2. DIFFERENT DOMAINS can be merged into one group ONLY if they are strongly related (e.g. a Stack Overflow question about React + the React docs page = same group).
-3. If tabs from different domains have no clear topical relationship, they MUST be in separate groups.
-4. Prefer MORE groups with FEWER tabs over fewer groups with many tabs. Fine-grained is better.
-5. Group name should reflect the specific site or topic (e.g. "GitHub", "YouTube", "React文档", "ChatGPT") — NOT generic categories like "开发" or "社交媒体".
-6. Every tab must belong to exactly one group.
-7. Return ONLY valid JSON, no explanation.
+Output format (JSON only, no explanation):
+{"groups": [{"name": "<group name>", "tabs": [1, 2, 3]}]}
 
-Tabs:
-${tabList}
+Rules:
+- Same domain → same group, no exceptions.
+- Different domains → same group only if strongly topically related (e.g. a SO answer + the library's docs page).
+- Prefer more groups with fewer tabs. Fine-grained beats broad.
+- Every tab belongs to exactly one group.
+- Group names: use the site name or specific topic. Match the language of the page title (中文 for Chinese pages, English for English pages). Never use generic labels like "开发", "工具", "社交".
 
-Return JSON format:
-{"groups": [{"name": "group name", "tabs": [1, 2, 3]}]}
-
-The tab numbers correspond to the list above (1-indexed).`;
+Tabs (1-indexed):
+${tabList}`;
 }
 
 async function classifyTabs(tabs, config) {
@@ -237,23 +233,22 @@ async function classifyPendingTabs() {
     .map((t, i) => `${i + 1}. title: "${t.title}" | url: ${t.url}`)
     .join("\n");
 
-  const prompt = `You are a browser tab organizer. I have new tabs that need to be placed into groups.
+  const prompt = `You are a browser tab organizer. Place each new tab into the best group.
 
 Existing groups: ${groupCtx || "none"}
 
-New tabs to classify:
+New tabs (1-indexed):
 ${tabList}
 
+Output format (JSON only, no explanation):
+{"assignments": [{"tabs": [1, 2], "existingGroupId": 123}], "newGroups": [{"name": "<group name>", "tabs": [3]}]}
+
 Rules:
-1. If a new tab belongs to the same domain or is strongly related to an existing group, assign it to that group (use the group id).
-2. If new tabs belong together but don't fit any existing group, create a new group with a specific name.
-3. Group name should be specific (site name or topic), not generic.
-4. Return ONLY valid JSON.
-
-Return JSON format:
-{"assignments": [{"tabs": [1, 2], "existingGroupId": 123}], "newGroups": [{"name": "group name", "tabs": [3]}]}
-
-Use "assignments" for existing groups, "newGroups" for new groups. Tab numbers are 1-indexed from the list above.`;
+- Same domain as an existing group → assign to that group (use existingGroupId).
+- Strongly related topic to an existing group → assign to that group.
+- No fitting existing group → create a new one with a specific site/topic name.
+- Group names: match the language of the page title. Never use generic labels like "工具", "开发".
+- Every tab must appear in exactly one entry.`;
 
   try {
     let content;
