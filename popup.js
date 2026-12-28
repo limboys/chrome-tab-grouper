@@ -17,25 +17,41 @@ const baseUrlInput = $("baseUrl");
 const PROVIDER_DEFAULTS = {
   openai: {
     baseUrl: "https://api.openai.com/v1",
-    model: "gpt-4o-mini",
+    model: "gpt-6.3-astra",
     apiKeyPlaceholder: "sk-...",
   },
   anthropic: {
     baseUrl: "https://api.anthropic.com",
-    model: "claude-sonnet-4-6",
+    model: "claude-opus-5-6",
     apiKeyPlaceholder: "sk-ant-...",
   },
 };
 
 const ANTHROPIC_MODELS = [
-  "claude-opus-4-7",
+  "claude-opus-5-6",
+  "claude-sonnet-5-6",
+  "claude-haiku-5-5",
+  "claude-opus-5-5",
+  "claude-sonnet-5-5",
+  "claude-fable-5-2",
+  "claude-opus-5",
+  "claude-opus-4-8",
   "claude-sonnet-4-6",
   "claude-haiku-4-5-20251001",
-  "claude-opus-4-5",
-  "claude-sonnet-4-5",
 ];
 
 const OPENAI_FALLBACK_MODELS = [
+  "gpt-6.3-astra",
+  "gpt-6.2-astra",
+  "gpt-6-astra",
+  "gpt-6.2-sol",
+  "gpt-6.1-sol",
+  "gpt-6-sol",
+  "gpt-6.1-terra",
+  "gpt-6-luna",
+  "gpt-5.6-sol",
+  "gpt-5.6-terra",
+  "gpt-5.6-luna",
   "gpt-5.5",
   "gpt-5.4",
   "gpt-5.4-mini",
@@ -199,7 +215,10 @@ groupBtn.addEventListener("click", async () => {
   groupBtn.disabled = true;
   showStatus("⏳ 正在分析标签页...", "loading");
 
-  chrome.runtime.sendMessage({ action: "groupTabs" }, (response) => {
+  const [activeTab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  const windowId = activeTab?.windowId;
+
+  chrome.runtime.sendMessage({ action: "groupTabs", windowId }, (response) => {
     groupBtn.disabled = false;
     if (response.success) {
       showStatus(
@@ -217,8 +236,10 @@ groupBtn.addEventListener("click", async () => {
   });
 });
 
-ungroupBtn.addEventListener("click", () => {
-  chrome.runtime.sendMessage({ action: "ungroupAll" }, (response) => {
+ungroupBtn.addEventListener("click", async () => {
+  const [activeTab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  const windowId = activeTab?.windowId;
+  chrome.runtime.sendMessage({ action: "ungroupAll", windowId }, (response) => {
     if (response.success) {
       showStatus("✓ 已取消所有分组", "success");
       setTimeout(hideStatus, 2000);
