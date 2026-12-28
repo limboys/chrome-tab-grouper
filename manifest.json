@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AI Tab Grouper",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Intelligently group tabs using LLM based on URL and title",
   "permissions": ["tabs", "tabGroups", "storage"],
   "action": {
